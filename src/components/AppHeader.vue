@@ -1,27 +1,50 @@
 <script>
+import axios from 'axios';
+
 export default {
+  name: "AppHeader",
   data() {
     return {
-      type: '',  
-      brand: '', 
-      model: '', 
+      searchQuery: '', // для поля поиска
+      type: '',        // если понадобятся дополнительные фильтры
+      brand: '',
+      model: '',
+      sort: null,
+      clothes: []      // если понадобится использовать loadClothes
     };
   },
   methods: {
-    goCatalog(type) {
-      this.$router.push({
-        name: "catalog",
-        query: { type: type }  
-      });
-    },
     goMain() {
-      this.$router.push({
-        name: "main"
-      });
+      this.$router.push({ path: '/' });
     },
     goAccount() {
+      const token = localStorage.getItem('token');
+      if (token) {
+        this.$router.push({ name: 'account' });
+      } else {
+        this.$router.push({ name: 'login' });
+      }
+    },
+    goLogin() {
+      this.$router.push({ name: 'login' });
+    },
+    goRegister() {
+      this.$router.push({ name: 'register' });
+    },
+    goCart() {
+      this.$router.push({ name: 'cart' });
+    },
+    goCatalog(type) {
+      // Передаём фильтр типа через query-параметр.
+      // Обратите внимание: если в каталоге логика фильтрации ожидает параметр "type" из $route.query,
+      // то его нужно там обработать (см. пример ниже).
+      this.$router.push({ name: 'catalog', query: { type } });
+    },
+    searchClothes() {
+      // Переход на страницу каталога с поисковым запросом.
       this.$router.push({
-        name: "account"
+        name: "catalog",
+        query: { search: this.searchQuery }
       });
     },
     async loadClothes() {
@@ -35,44 +58,42 @@ export default {
       } catch (error) {
         console.error('Error loading clothes:', error);
       }
-    },
-    searchClothes() {
-      this.$router.push({
-        name: "catalog",
-        query: { search: this.searchQuery }  
-      });
     }
   }
 };
 </script>
 
 <template>
-  <nav class="navbar navbar-expand-lg navbar-light bg-white">
-    <a class="navbar-brand" @click="goMain">BEST SELL</a>
-
-    <form class="form-inline my-2 my-lg-0" @submit.prevent="searchClothes"> 
-      <div class="search-container">
-        <input class="form-control mr-sm-2 search-input" type="search" placeholder="Search" v-model="searchQuery">
-        <button class="btn btn-light search-button" type="submit">Search</button>
+  <div>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white">
+      <a class="navbar-brand" @click="goMain">МАРКЕТ</a>
+      <form class="form-inline my-2 my-lg-0" @submit.prevent="searchClothes">
+        <div class="search-container">
+          <input class="form-control mr-sm-2 search-input" type="search" placeholder="Поиск товаров" v-model="searchQuery">
+          <button class="btn btn-light search-button" type="submit">Искать</button>
+        </div>
+      </form>
+      <div class="auth">
+        <button type="button" class="btn btn-light btn-login" @click="goAccount">Мой аккаунт</button>
+        <button type="button" class="btn btn-light btn-login" @click="goCart">Корзина</button>
+        <button type="button" class="btn btn-light btn-login" @click="goLogin">Логин</button>
+        <button type="button" class="btn btn-light btn-login" @click="goRegister">Регистрация</button>
       </div>
-    </form>
-
-    <div class="auth">
-      <button type="button" class="btn btn-light btn-login" @click="goAccount">My account</button>
+    </nav>
+    <hr>
+    <div class="nav-container">
+      <ul class="nav-links">
+        <li><a class="catalog" @click="goCatalog('')">Смотреть всё</a></li>
+        <li><a class="catalog" @click="goCatalog('T-SHIRTS')">Футболки</a></li>
+        <li><a class="catalog" @click="goCatalog('HOODIES')">Толстовки</a></li>
+        <li><a class="catalog" @click="goCatalog('JACKETS')">Куртки</a></li>
+        <li><a class="catalog" @click="goCatalog('PANTS')">Штаны</a></li>
+        <li><a class="catalog" @click="goCatalog('SNEAKERS')">Кроссовки</a></li>
+      </ul>
     </div>
-  </nav>
-  <hr>
-  <div class="nav-container">
-    <ul class="nav-links">
-      <li><a class="catalog" @click="goCatalog('')">VIEW ALL</a></li>
-      <li><a class="catalog" @click="goCatalog('T-SHIRTS')">T-SHIRTS</a></li>
-      <li><a class="catalog" @click="goCatalog('HOODIES')">HOODIES</a></li>
-      <li><a class="catalog" @click="goCatalog('JACKETS')">JACKETS</a></li>
-      <li><a class="catalog" @click="goCatalog('PANTS')">PANTS</a></li>
-      <li><a class="catalog" @click="goCatalog('SNEAKERS')">SNEAKERS</a></li>
-    </ul>
   </div>
 </template>
+
 
 <style>
 .catalog{

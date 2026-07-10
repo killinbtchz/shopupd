@@ -3,7 +3,7 @@
 </script>
 <template>
 <div class="footer">
-    <p class="foot">BEST SELL© 2024</p>
+    <p class="foot">МАРКЕТ© 2025</p>
 </div>
 </template>
 <style>

@@ -40,11 +40,10 @@ export default {
     <div class="image-container">
       <img class="wear" src="/src/assets/image.png" alt="wear">
       <div class="centered-text">
-        <h1>THE PLATFORM FOR</h1>
-        <p>Buy, sell, discover authenticated pieces from the world's top brands.</p>
+        <h1>Покупка, продажа оригинальной одежды со всего мира.</h1>
         <div>
-          <a @click="goCatalog('Men')" class="btn btn-custom">Menswear</a>
-          <a @click="goCatalog('Women')" class="btn btn-custom">Womenswear</a>
+          <a @click="goCatalog('Men')" class="btn btn-custom">Мужская одежда</a>
+          <a @click="goCatalog('Women')" class="btn btn-custom">Женская одежда</a>
         </div>
       </div>
     </div>
@@ -56,8 +55,8 @@ export default {
           <img class="card-img-top" src="/src/assets/japanese.png">
           <div class="card-body">
             <div class="card-text-container">
-              <h5 class="card-title">JAPANESE WEAR</h5>
-              <a @click="goCatalog(null, 'Japan')" class="btn btn-card">VIEW MORE</a>
+              <h5 class="card-title">Японская одежда</h5>
+              <a @click="goCatalog(null, 'Japan')" class="btn btn-card">Смотреть больше</a>
             </div>
           </div>
         </div>
@@ -67,8 +66,8 @@ export default {
           <img class="card-img-top" src="/src/assets/usa.png">
           <div class="card-body">
             <div class="card-text-container">
-              <h5 class="card-title">USA WEAR</h5>
-              <a @click="goCatalog(null, 'USA')" class="btn btn-card">VIEW MORE</a>
+              <h5 class="card-title">Американская одежда</h5>
+              <a @click="goCatalog(null, 'USA')" class="btn btn-card">Смотреть больше</a>
             </div>
           </div>
         </div>
@@ -78,8 +77,8 @@ export default {
           <img class="card-img-top" src="/src/assets/russia.png">
           <div class="card-body">
             <div class="card-text-container">
-              <h5 class="card-title">RUSSIAN WEAR</h5>
-              <a @click="goCatalog(null, 'Russia')" class="btn btn-card">VIEW MORE</a>
+              <h5 class="card-title">Российская одежда</h5>
+              <a @click="goCatalog(null, 'Russia')" class="btn btn-card">Смотреть больше</a>
             </div>
           </div>
         </div>
@@ -89,8 +88,8 @@ export default {
           <img class="card-img-top" src="/src/assets/england.png">
           <div class="card-body">
             <div class="card-text-container">
-              <h5 class="card-title">ENGLAND WEAR</h5>
-              <a @click="goCatalog(null, 'England')" class="btn btn-card">VIEW MORE</a>
+              <h5 class="card-title">Английская одежда</h5>
+              <a @click="goCatalog(null, 'England')" class="btn btn-card">Смотреть больше</a>
             </div>
           </div>
         </div>
@@ -125,19 +124,16 @@ export default {
   }
   
   .centered-text h1 {
-    font-size: 5rem;
+    font-size: 4rem;
     font-weight: bold;
     margin-bottom: 1rem;
+    width: 1000px;
   }
   
-  .centered-text p {
-    font-size: 2rem;
-    margin-bottom: 2rem;
-  }
   
   .btn-custom {
-    border: 2px solid black;
-    background-color: transparent;
+    background-color: white;
+    border: 2px solid #000000;
     color: rgb(255, 255, 255);
     padding: 10px 40px;
     margin: 5px;
@@ -148,9 +144,11 @@ export default {
     transition: all 0.3s ease;
   }
   
+
+
   .btn-custom:hover {
-    background-color: black;
-    color: white;
+    border: 2px solid black;
+    background-color: transparent;
   }
   
   @media (max-width: 768px) {
