@@ -38,13 +38,12 @@ export default {
 
 <template>
     <div class="image-container">
-      <img class="wear" src="/src/assets/image.png" alt="wear">
+      <img class="wear" src="/src/assets/blue.jpg" alt="wear">
       <div class="centered-text">
-        <h1>THE PLATFORM FOR</h1>
-        <p>Buy, sell, discover authenticated pieces from the world's top brands.</p>
+        <h1>Покупка, продажа оригинальной одежды со всего мира.</h1>
         <div>
-          <a @click="goCatalog('Men')" class="btn btn-custom">Menswear</a>
-          <a @click="goCatalog('Women')" class="btn btn-custom">Womenswear</a>
+          <a @click="goCatalog('Men')" class="btn btn-custom">Мужская одежда</a>
+          <a @click="goCatalog('Women')" class="btn btn-custom">Женская одежда</a>
         </div>
       </div>
     </div>
@@ -53,44 +52,44 @@ export default {
     <div class="row justify-content-center">
       <div class="col-md-5 card-container">
         <div class="card">
-          <img class="card-img-top" src="/src/assets/japanese.png">
+          <img class="card-img-top" src="/src/assets/brazil.jpg">
           <div class="card-body">
             <div class="card-text-container">
-              <h5 class="card-title">JAPANESE WEAR</h5>
-              <a @click="goCatalog(null, 'Japan')" class="btn btn-card">VIEW MORE</a>
+              <h5 class="card-title">Одежда из Бразилии</h5>
+              <a @click="goCatalog(null, 'Brazil')" class="btn btn-card">Смотреть больше</a>
             </div>
           </div>
         </div>
       </div>
       <div class="col-md-5 card-container">
         <div class="card">
-          <img class="card-img-top" src="/src/assets/usa.png">
+          <img class="card-img-top" src="/src/assets/china.jpg">
           <div class="card-body">
             <div class="card-text-container">
-              <h5 class="card-title">USA WEAR</h5>
-              <a @click="goCatalog(null, 'USA')" class="btn btn-card">VIEW MORE</a>
+              <h5 class="card-title">Одежда из Китая</h5>
+              <a @click="goCatalog(null, 'China')" class="btn btn-card">Смотреть больше</a>
             </div>
           </div>
         </div>
       </div>
       <div class="col-md-5 card-container">
         <div class="card">
-          <img class="card-img-top" src="/src/assets/russia.png">
+          <img class="card-img-top" src="/src/assets/russia.jpg">
           <div class="card-body">
             <div class="card-text-container">
-              <h5 class="card-title">RUSSIAN WEAR</h5>
-              <a @click="goCatalog(null, 'Russia')" class="btn btn-card">VIEW MORE</a>
+              <h5 class="card-title">Одежда из России</h5>
+              <a @click="goCatalog(null, 'Russia')" class="btn btn-card">Смотреть больше</a>
             </div>
           </div>
         </div>
       </div>
       <div class="col-md-5 card-container">
         <div class="card">
-          <img class="card-img-top" src="/src/assets/england.png">
+          <img class="card-img-top" src="/src/assets/turkey.jpg">
           <div class="card-body">
             <div class="card-text-container">
-              <h5 class="card-title">ENGLAND WEAR</h5>
-              <a @click="goCatalog(null, 'England')" class="btn btn-card">VIEW MORE</a>
+              <h5 class="card-title">Одежда из Турции</h5>
+              <a @click="goCatalog(null, 'Turkey')" class="btn btn-card">Смотреть больше</a>
             </div>
           </div>
         </div>
@@ -101,44 +100,45 @@ export default {
   </template>
   
   <style>
+  html{
+    font-family: 'DejaVuSerif', serif;
+  }
   .image-container {
     position: relative;
     width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-family: 'InriaSans';
     margin-bottom: 50px;
   }
   
   .wear {
     width: 100%;
-    height: 50%;
+    height: auto;
+    max-height: 600px; /* или любое другое подходящее значение */
     object-fit: cover; 
+    object-position: 50% 10%;
   }
   
   .centered-text {
     position: absolute;
     text-align: center;
-    color: white;
+    color: rgb(255, 255, 255);
     text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
   }
   
   .centered-text h1 {
-    font-size: 5rem;
+    font-size: 4rem;
     font-weight: bold;
     margin-bottom: 1rem;
+    width: 1000px;
   }
   
-  .centered-text p {
-    font-size: 2rem;
-    margin-bottom: 2rem;
-  }
   
   .btn-custom {
-    border: 2px solid black;
-    background-color: transparent;
-    color: rgb(255, 255, 255);
+    background-color: #ffffff;
+    border: 2px solid #000000;
+    color: rgb(0, 0, 0);
     padding: 10px 40px;
     margin: 5px;
     margin-left: 50px;
@@ -146,11 +146,15 @@ export default {
     font-size: 1.2rem;
     text-transform: uppercase;
     transition: all 0.3s ease;
+    text-shadow: none;
   }
   
+
+
   .btn-custom:hover {
-    background-color: black;
-    color: white;
+    border: 2px solid black;
+    background-color: transparent;
+    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
   }
   
   @media (max-width: 768px) {
