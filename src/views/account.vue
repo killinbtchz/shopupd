@@ -26,7 +26,11 @@ export default {
   computed: {
     // Доступные размеры для создания одежды в зависимости от выбранного типа
     availableSizes() {
+<<<<<<< HEAD
       if (this.type === 'SNEAKERS') {
+=======
+      if (this.type === 'Кроссовки') {
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
         let sizes = [];
         for (let i = 35; i <= 46; i++) {
           sizes.push(i.toString());
@@ -38,7 +42,11 @@ export default {
     },
     // Для редактирования – зависимости от редактируемого типа
     editingAvailableSizes() {
+<<<<<<< HEAD
       if (this.editingCloth && this.editingCloth.type === 'SNEAKERS') {
+=======
+      if (this.editingCloth && this.editingCloth.type === 'Кроссовки') {
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
         let sizes = [];
         for (let i = 35; i <= 46; i++) {
           sizes.push(i.toString());
@@ -47,6 +55,7 @@ export default {
       } else {
         return ['S', 'M', 'L', 'XL', 'XXL'];
       }
+<<<<<<< HEAD
     },
     translations() {
       return {
@@ -109,6 +118,10 @@ export default {
       }
     }
   },
+=======
+    }
+  },
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
   methods: {
     async loadMyClothes() {
       try {
@@ -222,9 +235,12 @@ export default {
     cancelEdit() {
       this.editingCloth = null;
     },
+<<<<<<< HEAD
     translate(field, value) {
       return this.translations[field]?.[value] || value;
     },
+=======
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
     clearForm() {
       this.type = '';
       this.brand = '';
@@ -251,16 +267,28 @@ export default {
 <template>
   <hr>
   <div class="container">
+<<<<<<< HEAD
     <!-- Блок с кнопками "Добавить новую одежду" и "Выйти из аккаунта" -->
     <div class="d-flex justify-content-between align-items-center mt-3 mb-3">
       <button class="btn btn-site add-btn" @click="showAddForm = true">Добавить новую одежду</button>
       <button class="btn btn-site logout-btn" @click="logout">Выйти из аккаунта</button>
     </div>
 
+=======
+    <div class="d-flex justify-content-end mt-3 mb-3">
+      <button class="btn btn-danger" @click="logout">Выйти из аккаунта</button>
+    </div>
+    <button class="btn btn-success mb-3" @click="showAddForm = true">Добавить новую одежду</button>
+    
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
     <!-- Форма добавления одежды -->
     <div v-if="showAddForm" class="mb-4">
       <h3>Добавить одежду</h3>
       <form @submit.prevent="createClothes">
+<<<<<<< HEAD
+=======
+        <!-- Тип одежды через выпадающий список -->
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
         <select v-model="type" class="form-control mb-2" required>
           <option value="" disabled>Выберите тип одежды</option>
           <option value="T-SHIRTS">Футболка</option>
@@ -272,10 +300,15 @@ export default {
         <input v-model="brand" placeholder="Бренд" class="form-control mb-2" required />
         <input v-model="model" placeholder="Модель" class="form-control mb-2" required />
         <input v-model="price" placeholder="Цена" type="number" class="form-control mb-2" required />
+<<<<<<< HEAD
+=======
+        <!-- Размер через выпадающий список с динамическими опциями -->
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
         <select v-model="size" class="form-control mb-2" required>
           <option value="" disabled>Выберите размер</option>
           <option v-for="s in availableSizes" :key="s" :value="s">{{ s }}</option>
         </select>
+<<<<<<< HEAD
         <select v-model="sex" class="form-control mb-2" required>
           <option value="" disabled>Выберите пол</option>
           <option value="Men">Мужской</option>
@@ -297,21 +330,41 @@ export default {
           <option value="Used">Б/У</option>
         </select>
 
+=======
+        <input v-model="sex" placeholder="Пол" class="form-control mb-2" required />
+        <input v-model="img" placeholder="Ссылка на изображение" class="form-control mb-2" required />
+        <input v-model="country" placeholder="Страна" class="form-control mb-2" required />
+        <input v-model="description" placeholder="Описание" class="form-control mb-2" required />
+        <!-- Поле выбора состояния -->
+        <select v-model="condition" class="form-control mb-2" required>
+          <option value="" disabled>Выберите состояние</option>
+          <option value="Новое">Новая</option>
+          <option value="Б/У">Б/У</option>
+        </select>
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
         <button type="submit" class="btn btn-primary">Добавить</button>
         <button type="button" class="btn btn-secondary" @click="showAddForm = false">Отмена</button>
       </form>
     </div>
 
     <!-- Форма добавления данных пользователя -->
+<<<<<<< HEAD
     <div class="mb-3">
       <button class="btn btn-site user-data-btn" @click="showUserForm = true">Добавить данные пользователя</button>
     </div>
+=======
+    <button class="btn btn-success mb-3" @click="showUserForm = true">Добавить данные пользователя</button>
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
     
     <div v-if="showUserForm" class="mb-4">
       <h3>Добавить данные пользователя</h3>
       <form @submit.prevent="addUserData">
+<<<<<<< HEAD
         <!-- Поле телефона с локальной директивой для маски -->
         <input v-model="phone" v-mask placeholder="+7 (___) ___-__-__" class="form-control mb-2"/>
+=======
+        <input v-model="phone" placeholder="Телефон" class="form-control mb-2"/>
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
         <input v-model="address" placeholder="Адрес" class="form-control mb-2"/>
         <input v-model="name" placeholder="Имя" class="form-control mb-2"/>
         <button type="submit" class="btn btn-primary">Добавить</button>
@@ -323,6 +376,10 @@ export default {
     <div v-if="editingCloth" class="mb-4">
       <h3>Редактировать одежду</h3>
       <form @submit.prevent="saveEditClothes">
+<<<<<<< HEAD
+=======
+        <!-- Тип одежды через выпадающий список -->
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
         <select v-model="editingCloth.type" class="form-control mb-2" required>
           <option value="" disabled>Выберите тип одежды</option>
           <option value="T-SHIRTS">Футболка</option>
@@ -334,6 +391,10 @@ export default {
         <input v-model="editingCloth.brand" placeholder="Бренд" class="form-control mb-2" required />
         <input v-model="editingCloth.model" placeholder="Модель" class="form-control mb-2" required />
         <input v-model="editingCloth.price" placeholder="Цена" type="number" class="form-control mb-2" required />
+<<<<<<< HEAD
+=======
+        <!-- Размер через выпадающий список для редактирования -->
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
         <select v-model="editingCloth.size" class="form-control mb-2" required>
           <option value="" disabled>Выберите размер</option>
           <option v-for="s in editingAvailableSizes" :key="s" :value="s">{{ s }}</option>
@@ -342,9 +403,16 @@ export default {
         <input v-model="editingCloth.img" placeholder="Ссылка на изображение" class="form-control mb-2" required />
         <input v-model="editingCloth.country" placeholder="Страна" class="form-control mb-2" required />
         <input v-model="editingCloth.description" placeholder="Описание" class="form-control mb-2" required />
+<<<<<<< HEAD
         <select v-model="editingCloth.condition" class="form-control mb-2" required>
           <option value="" disabled>Выберите состояние</option>
           <option value="New">Новое</option>
+=======
+        <!-- Поле выбора состояния для редактирования -->
+        <select v-model="editingCloth.condition" class="form-control mb-2" required>
+          <option value="" disabled>Выберите состояние</option>
+          <option value="New">Новая</option>
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
           <option value="Used">Б/У</option>
         </select>
         <button type="submit" class="btn btn-primary">Сохранить</button>
@@ -359,12 +427,19 @@ export default {
           <img :src="cloth.img" class="card-img-top img-fixed" alt="Image of cloth">
           <div class="card-body">
             <h5 class="card-title">{{ cloth.brand }} - {{ cloth.model }}</h5>
+<<<<<<< HEAD
             <p class="card-text">Тип: {{ translate('type', cloth.type) }}</p>
             <p class="card-text">Состояние: {{ translate('condition', cloth.condition) }}</p>
             <p class="card-text">Цена: {{ cloth.price }} ₽</p>
             <p class="card-text">Размер: {{ cloth.size }}</p>
             <p class="card-text">Пол: {{ translate('sex', cloth.sex) }}</p>
             <p class="card-text">Страна: {{ translate('country', cloth.country) }}</p>
+=======
+            <p class="card-text">Цена: {{ cloth.price }} $</p>
+            <p class="card-text">Размер: {{ cloth.size }}</p>
+            <p class="card-text">Пол: {{ cloth.sex }}</p>
+            <p class="card-text">Страна: {{ cloth.country }}</p>
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
             <div class="d-flex justify-content-between">
               <a href="#" class="btn btn-primary" @click.prevent="editClothes(cloth)">Редактировать</a>
               <a href="#" class="btn btn-danger" @click.prevent="removeClothes(cloth._id)">Удалить</a>
@@ -377,6 +452,7 @@ export default {
 </template>
 
 <style>
+<<<<<<< HEAD
 /* Стили для кнопок в цвет сайта */
 .btn-site {
   background-color: #3498db;
@@ -419,6 +495,8 @@ export default {
 }
 
 /* Существующие стили */
+=======
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
 .form-select {
   display: flex;
   justify-content: flex-end;

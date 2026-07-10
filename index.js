@@ -36,7 +36,11 @@ let clothSchema = new mongoose.Schema({
     img: String,
     country: String,
     description: String,
+<<<<<<< HEAD
     condition: { type: String, enum: ['New', 'Used']},
+=======
+    condition: { type: String, enum: ['Новое', 'Б/У'], default: 'Новое' },
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
     author: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User'
@@ -125,10 +129,15 @@ app.post('/login', async function (req, res) {
 
 // Получение списка всех вещей (без авторизации)
 app.get('/clothes', async function (req, res) {
+<<<<<<< HEAD
+=======
+    // Извлекаем параметры запроса с умолчаниями
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
     const { 
       search = '', 
       sort, 
       type, 
+<<<<<<< HEAD
       brand,
       size, 
       model, 
@@ -136,6 +145,13 @@ app.get('/clothes', async function (req, res) {
       country, 
       _id,
       condition, 
+=======
+      brand, 
+      model, 
+      sex, 
+      country, 
+      _id, 
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
       priceMin, 
       priceMax 
     } = req.query;
@@ -172,12 +188,15 @@ app.get('/clothes', async function (req, res) {
     if (country) {
       searchObj.country = country;
     }
+<<<<<<< HEAD
     if (size) {
       searchObj.size = size;
     }
     if (condition) {
       searchObj.condition = condition;
     }
+=======
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
   
     // Фильтрация по диапазону цены
     if (priceMin || priceMax) {
@@ -207,6 +226,7 @@ app.get('/clothes', async function (req, res) {
   
   
   
+<<<<<<< HEAD
 // На сервере
 app.get('/brands', async function(req, res) {
   try {
@@ -231,6 +251,22 @@ app.get('/brands', async function(req, res) {
 // Создание новой вещи (требуется авторизация)
 app.post('/clothes', auth, async function (req, res) {
     let { type, brand, model, price, size, sex, img, country, description, condition } = req.body;
+=======
+  app.get('/brands', async function(req, res) {
+    try {
+      let brands = await Clothes.distinct("brand");
+      res.send(brands);
+    } catch (error) {
+      console.error('Ошибка при получении брендов:', error);
+      res.status(500).send({ message: 'Ошибка на сервере' });
+    }
+  });
+  
+
+// Создание новой вещи (требуется авторизация)
+app.post('/clothes', auth, async function (req, res) {
+    let { type, brand, model, price, size, sex, img, country, description } = req.body;
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
 
     let clothes = new Clothes({
         type,
@@ -242,7 +278,10 @@ app.post('/clothes', auth, async function (req, res) {
         img,
         country,
         description,
+<<<<<<< HEAD
         condition,
+=======
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
         author: req.user.id // автор берётся из проверенного токена
     });
 
@@ -301,7 +340,10 @@ app.put('/clothes', auth, async function(req, res) {
         clothes.img = req.body.img;
         clothes.country = req.body.country;
         clothes.description = req.body.description;
+<<<<<<< HEAD
         clothes.condition = req.body.condition;
+=======
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
         await clothes.save();
         res.sendStatus(200);
     } catch (error) {
@@ -369,6 +411,7 @@ let reviewSchema = new mongoose.Schema({
     }
   });
   
+<<<<<<< HEAD
   let cartSchema = new mongoose.Schema({
     userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, unique: true },
     items: [{
@@ -555,5 +598,9 @@ app.put('/orders/:id/delivered', auth, async function(req, res) {
     res.status(500).send({ message: 'Ошибка на сервере' });
   }
 });
+=======
+  
+  
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
   
   

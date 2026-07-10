@@ -16,8 +16,15 @@ function auth(req, res, next) {
   try {
     // Проверяем токен
     const decoded = jwt.verify(token, JWT_SECRET);
+<<<<<<< HEAD
     req.user = decoded; 
     next(); 
+=======
+    // Сохраняем данные пользователя в req.user
+    req.user = decoded; 
+    // decoded обычно содержит { id: user._id, email: user.email, iat, exp }
+    next(); // передаём управление следующему обработчику
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
   } catch (error) {
     return res.status(401).send({ message: 'Token is not valid' });
   }

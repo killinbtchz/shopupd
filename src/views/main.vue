@@ -55,8 +55,13 @@ export default {
           <img class="card-img-top" src="/src/assets/brazil.jpg">
           <div class="card-body">
             <div class="card-text-container">
+<<<<<<< HEAD
               <h5 class="card-title">Одежда из Бразилии</h5>
               <a @click="goCatalog(null, 'Brazil')" class="btn btn-card">Смотреть больше</a>
+=======
+              <h5 class="card-title">Японская одежда</h5>
+              <a @click="goCatalog(null, 'Japan')" class="btn btn-card">Смотреть больше</a>
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
             </div>
           </div>
         </div>
@@ -66,8 +71,13 @@ export default {
           <img class="card-img-top" src="/src/assets/china.jpg">
           <div class="card-body">
             <div class="card-text-container">
+<<<<<<< HEAD
               <h5 class="card-title">Одежда из Китая</h5>
               <a @click="goCatalog(null, 'China')" class="btn btn-card">Смотреть больше</a>
+=======
+              <h5 class="card-title">Американская одежда</h5>
+              <a @click="goCatalog(null, 'USA')" class="btn btn-card">Смотреть больше</a>
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
             </div>
           </div>
         </div>
@@ -77,7 +87,11 @@ export default {
           <img class="card-img-top" src="/src/assets/russia.jpg">
           <div class="card-body">
             <div class="card-text-container">
+<<<<<<< HEAD
               <h5 class="card-title">Одежда из России</h5>
+=======
+              <h5 class="card-title">Российская одежда</h5>
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
               <a @click="goCatalog(null, 'Russia')" class="btn btn-card">Смотреть больше</a>
             </div>
           </div>
@@ -88,8 +102,13 @@ export default {
           <img class="card-img-top" src="/src/assets/turkey.jpg">
           <div class="card-body">
             <div class="card-text-container">
+<<<<<<< HEAD
               <h5 class="card-title">Одежда из Турции</h5>
               <a @click="goCatalog(null, 'Turkey')" class="btn btn-card">Смотреть больше</a>
+=======
+              <h5 class="card-title">Английская одежда</h5>
+              <a @click="goCatalog(null, 'England')" class="btn btn-card">Смотреть больше</a>
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
             </div>
           </div>
         </div>
@@ -136,9 +155,15 @@ export default {
   
   
   .btn-custom {
+<<<<<<< HEAD
     background-color: #ffffff;
     border: 2px solid #000000;
     color: rgb(0, 0, 0);
+=======
+    background-color: white;
+    border: 2px solid #000000;
+    color: rgb(255, 255, 255);
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
     padding: 10px 40px;
     margin: 5px;
     margin-left: 50px;
@@ -154,7 +179,10 @@ export default {
   .btn-custom:hover {
     border: 2px solid black;
     background-color: transparent;
+<<<<<<< HEAD
     text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+=======
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
   }
   
   @media (max-width: 768px) {

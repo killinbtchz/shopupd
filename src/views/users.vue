@@ -24,6 +24,10 @@ export default {
     }
   },
   methods: {
+<<<<<<< HEAD
+=======
+    // Загрузка данных пользователя
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
     async loadUser() {
       try {
         const response = await axios.get(`http://localhost:3005/users/${this.$route.params.id}`);
@@ -101,6 +105,7 @@ export default {
     this.loadUser();
     this.loadListings();
     this.loadReviews();
+<<<<<<< HEAD
   },
   computed: {
   // Средняя оценка (если нет отзывов, возвращаем null)
@@ -124,6 +129,9 @@ export default {
 }
 
 
+=======
+  }
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
 };
 </script>
 
@@ -147,7 +155,11 @@ export default {
       <div class="left-column">
         <h2>Информация о пользователе</h2>
         <div v-if="user" class="user-details">
+<<<<<<< HEAD
           <p><strong>Почта:</strong> {{ user.email }}</p>
+=======
+          <p><strong>Email:</strong> {{ user.email }}</p>
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
           <p v-if="user.name"><strong>Имя:</strong> {{ user.name }}</p>
           <p v-if="user.phone"><strong>Телефон:</strong> {{ user.phone }}</p>
           <p v-if="user.address"><strong>Адрес:</strong> {{ user.address }}</p>
@@ -166,6 +178,7 @@ export default {
             <h5 class="listing-title">
               {{ listing.brand }} - {{ listing.model }}
             </h5>
+<<<<<<< HEAD
             <button
               v-if="currentUserId !== listing.author._id"
               @click="openReviewForm(listing)"
@@ -176,6 +189,12 @@ export default {
 
 
 
+=======
+            <button @click="openReviewForm(listing)" class="btn btn-custom">
+              Оставить отзыв
+            </button>
+
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
             <!-- Форма отзыва для конкретного товара -->
             <div v-if="activeReviewProductId === listing._id" class="review-form">
               <p>Выберите оценку (от 1 до 10):</p>
@@ -198,7 +217,10 @@ export default {
                 <button
                   @click="submitReviewForProduct(listing)"
                   class="btn btn-submit"
+<<<<<<< HEAD
                   :disabled="!activeReviewRating"
+=======
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
                 >
                   Отправить
                 </button>

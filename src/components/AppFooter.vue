@@ -3,6 +3,7 @@
 </script>
 
 <template>
+<<<<<<< HEAD
   <div class="footer">
     <div class="social-icons">
       <a href="https://facebook.com" target="_blank" rel="noopener">
@@ -17,6 +18,11 @@
     </div>
     <p class="foot">МАРКЕТ© 2025</p>
   </div>
+=======
+<div class="footer">
+    <p class="foot">МАРКЕТ© 2025</p>
+</div>
+>>>>>>> a1815f4052b7f50bdf23cb03434a1255c14d3088
 </template>
 
 <style scoped>
